@@ -25,9 +25,29 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+      configs:
+        Debug:
+          ENABLE_TESTABILITY: YES
+
+  AI-Call-ShieldTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: AI-Call-Shield
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.AICallShieldTests
 
 schemes:
   AI-Call-Shield:
     build:
       targets:
         AI-Call-Shield: all
+        AI-Call-ShieldTests: [test]
+    test:
+      config: Debug
+      targets:
+        - AI-Call-ShieldTests
