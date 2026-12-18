@@ -1,0 +1,33 @@
+name: AI-Call-Shield
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+targets:
+  AI-Call-Shield:
+    type: application
+    platform: iOS
+    sources:
+      - path: AI-Call-Shield
+      - path: Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.AICallShield
+        PRODUCT_MODULE_NAME: AI_Call_Shield
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: AI Call Shield
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+schemes:
+  AI-Call-Shield:
+    build:
+      targets:
+        AI-Call-Shield: all
