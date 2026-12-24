@@ -1,0 +1,54 @@
+name: Risk Engine Linux CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  risk-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    container:
+      image: swift:6.0
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Check Swift
+        run: swift --version
+
+      - name: Prepare Swift package
+        run: |
+          mkdir -p LinuxTests/Sources/AI_Call_Shield
+          mkdir -p LinuxTests/Tests/RiskEngineTests
+
+          cp Core/Risk/RiskEngine.swift \
+            LinuxTests/Sources/AI_Call_Shield/
+
+          cp Tests/RiskEngineTests.swift \
+            LinuxTests/Tests/RiskEngineTests/
+
+          cat > LinuxTests/Package.swift <<'EOF'
+          // swift-tools-version: 5.9
+          import PackageDescription
+
+          let package = Package(
+              name: "RiskEngine",
+              targets: [
+                  .target(name: "AI_Call_Shield"),
+                  .testTarget(
+                      name: "RiskEngineTests",
+                      dependencies: ["AI_Call_Shield"]
+                  )
+              ]
+          )
+          EOF
+
+      - name: Run Risk Engine tests
+        run: swift test --package-path LinuxTests
